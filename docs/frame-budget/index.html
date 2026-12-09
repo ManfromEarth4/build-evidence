@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare profiler frame-time CSVs against an FPS target and export a review-ready Markdown decision. Files stay in your browser.">
+  <meta name="theme-color" content="#101915">
+  <title>Frame Budget · Build Evidence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="budget.css">
+</head>
+<body class="frame-budget">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Build Evidence</a>
+      <nav aria-label="Main navigation"><a class="nav-active" href="../#tools">Tools</a><a href="https://github.com/ManfromEarth4/build-evidence">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="tool-title">
+      <div>
+        <h1 id="tool-title">Frame Budget</h1>
+        <p>Find out whether a build stayed inside your frame budget. Compare two profiler captures and take the result into your build notes.</p>
+      </div>
+      <button id="try-sample" class="primary" type="button">Load sample captures</button>
+    </section>
+
+    <section aria-labelledby="captures-title">
+      <h2 id="captures-title">Profiler captures</h2>
+      <p class="section-copy">Choose or drop a CSV, TSV or plain text file with one row per frame (up to 12 MB each). Select a duration column and its unit. Files stay in this browser tab.</p>
+      <div class="capture-grid" id="capture-grid"></div>
+      <template id="capture-template">
+        <article class="panel capture">
+          <div class="capture-heading"><span class="letter" aria-hidden="true"></span><h3></h3></div>
+          <label class="file-label"><span>Choose a file</span><input class="capture-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"></label>
+          <div class="field-row">
+            <label>Delimiter<select class="delimiter"><option value="auto">Auto detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label>
+            <label>First row<select class="header-mode"><option value="auto">Auto detect</option><option value="yes">Column names</option><option value="no">Frame data</option></select></label>
+          </div>
+          <div class="field-row">
+            <label>Duration column<select class="column" disabled><option value="">Choose a file first</option></select></label>
+            <label>Duration unit<select class="unit" disabled><option value="ms">Milliseconds (ms)</option><option value="s">Seconds (s)</option><option value="us">Microseconds (µs)</option></select></label>
+          </div>
+          <div class="capture-foot">
+            <p class="capture-status" role="status">Waiting for a capture.</p>
+            <button class="clear-capture text-button" type="button" hidden>Remove</button>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="panel budget-settings" aria-labelledby="settings-title">
+      <div><h2 id="settings-title">Budget and test context</h2><p class="section-copy">A frame misses the target when its duration is longer than the budget.</p></div>
+      <div class="setting-fields">
+        <label>Target FPS<input id="target" type="number" min="1" max="1000" step="any" value="60" inputmode="decimal"></label>
+        <label>Max frames over budget (%)<input id="guardrail" type="number" min="0" max="100" step="any" value="5" inputmode="decimal"></label>
+        <label class="context-field">Test context <span class="optional">(optional)</span><input id="context" type="text" maxlength="400" placeholder="Same arena route · 1080p High · RTX 3060"></label>
+      </div>
+      <p class="notice" id="target-note" role="status"></p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <div class="results-heading"><div><h2 id="results-title">Results</h2><p id="summary" class="section-copy" aria-live="polite">Load a capture to see its frame times.</p></div><button id="export" type="button" disabled>Download Markdown</button></div>
+      <div id="results-content" hidden>
+        <div id="scorecards" class="capture-grid"></div>
+        <div class="panel chart-panel">
+          <div class="chart-heading"><h3>Frame-time timeline</h3><div class="legend" id="legend" aria-hidden="true"></div></div>
+          <p class="section-copy chart-description" id="chart-description">The x-axis shows source row order. Each plotted point uses the maximum duration of its bucket, so spikes remain visible when captures are long.</p>
+          <canvas id="timeline" role="img" aria-labelledby="chart-description"></canvas>
+        </div>
+        <p class="method">Percentiles use nearest rank. Invalid, zero and negative durations are skipped. Compare captures taken on the same route, hardware and settings, using the same timing metric. CPU, GPU and presentation durations can answer different questions.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Build Evidence</a><a href="https://github.com/ManfromEarth4/build-evidence">Source on GitHub</a></footer>
+  <script type="module" src="budget.js"></script>
+</body>
+</html>
