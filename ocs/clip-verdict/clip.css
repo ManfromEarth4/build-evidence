@@ -1,0 +1,41 @@
+.clip-main { max-width: 65rem; min-height: calc(100vh - 9.8rem); padding-block: clamp(2.5rem, 6vw, 4.5rem) 3rem; }
+.clip-intro { display: grid; gap: .75rem; margin-bottom: 1.8rem; }
+.clip-intro h1 { font-size: clamp(3rem, 8vw, 5.1rem); }
+.clip-intro p, .clip-hint, .optional, .method p { color: var(--muted); }
+.clip-panel { border: 1px solid var(--line); border-radius: .65rem; background: var(--panel); padding: clamp(1rem, 3vw, 1.7rem); }
+.clip-heading, .review-header { display: flex; align-items: start; justify-content: space-between; gap: .85rem; flex-wrap: wrap; }
+.clip-heading { align-items: center; margin-bottom: 1.2rem; }
+.clip-heading h2, .review-header h2, .result-panel h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.review-header { margin-bottom: .9rem; }
+.review-header .eyebrow { margin-bottom: .45rem; }
+.review-header > div { min-width: 0; overflow-wrap: anywhere; }
+.clip-panel label { font-weight: 680; }
+.clip-panel input[type="text"], .clip-panel textarea { display: block; width: 100%; border: 1px solid var(--line); border-radius: .35rem; padding: .65rem .75rem; background: var(--inset); color: var(--text); margin: .35rem 0 .9rem; }
+.clip-panel textarea { resize: vertical; }
+.clip-panel input::placeholder, .clip-panel textarea::placeholder { color: #8fa69a; }
+.file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.file-field { min-width: 0; background: var(--inset); border: 1px solid var(--line); border-radius: .45rem; padding: .75rem; }
+.file-field label { display: block; margin-bottom: .4rem; }
+.file-field input { width: 100%; font-size: .9rem; }
+.file-field input::file-selector-button { color: var(--text); background: #24362b; border: 1px solid #4d6758; border-radius: .3rem; padding: .35rem .5rem; margin-right: .5rem; font: inherit; cursor: pointer; }
+.review-details, .method { margin-top: .85rem; }
+.review-details summary, .method summary { width: fit-content; cursor: pointer; color: var(--sage); font-weight: 720; }
+.review-details label, .method p { display: block; margin-top: .55rem; }
+.clip-hint, .clip-error { font-size: .9rem; }
+.clip-error { color: var(--red); }
+#setup-form > .clip-hint, #setup-form > .clip-error { margin: .9rem 0; }
+.video-panel { display: grid; justify-items: start; gap: .55rem; min-width: 0; padding: .75rem; }
+.review-video { width: 100%; aspect-ratio: 16/9; display: block; background: #08100d; border-radius: .3rem; }
+#media-status { min-height: 1.5em; margin: .45rem 0 .8rem; }
+.vote-panel fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.vote-panel legend { padding: 0; font: 800 1.4rem var(--display); margin-bottom: .25rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .9rem; }
+.choices label { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: .4rem; padding: .45rem .65rem; }
+.choices label:has(:checked) { border-color: var(--yellow); background: #323627; }
+.choices input { accent-color: var(--yellow); }
+.optional { font-weight: 400; font-size: .86rem; margin-left: .25rem; }
+.marker-row { font-size: .9rem; min-height: 1.5em; color: var(--muted); display: flex; align-items: center; gap: .65rem; margin: -.65rem 0 .8rem; }
+.text-button { background: none; color: var(--yellow); border: 0; padding: .15rem; text-decoration: underline; }
+.result-panel { display: grid; gap: .8rem; overflow-wrap: anywhere; }
+.result-panel #export-status:empty { display: none; }
+@media (max-width: 42rem) { .file-grid { grid-template-columns: 1fr; } }
