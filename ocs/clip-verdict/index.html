@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Collect a blind gameplay clip verdict with a timestamped observation. Free, no account and no uploads.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="clip.css">
+  <script type="module" src="clip.js"></script>
+  <title>Clip Verdict — Build Evidence</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Build Evidence</a>
+    <nav aria-label="Main navigation"><a href="../#tools">Tools</a><a href="../frame-budget/">Frame Budget</a></nav>
+  </div></header>
+  <main id="main" class="shell clip-main">
+    <header class="clip-intro">
+      <h1>Clip Verdict</h1>
+      <p>Ask one design question. Show two clips with their build labels hidden. Lock the verdict before you reveal which was which.</p>
+    </header>
+    <section id="setup" class="clip-panel" aria-labelledby="setup-title">
+      <div class="clip-heading"><h2 id="setup-title">Set up a review</h2><button id="demo" class="button secondary" type="button">Load demo</button></div>
+      <form id="setup-form">
+        <label for="question">What should the reviewer look for?</label>
+        <input id="question" type="text" maxlength="240" required placeholder="Which clip makes the exit easier to notice?">
+        <div class="file-grid">
+          <div class="file-field"><label for="baseline">Baseline clip</label><input id="baseline" type="file" accept="video/*,.mp4,.webm,.mov,.m4v" required></div>
+          <div class="file-field"><label for="revision">Revised clip</label><input id="revision" type="file" accept="video/*,.mp4,.webm,.mov,.m4v" required></div>
+        </div>
+        <details class="review-details"><summary>Optional review context</summary>
+          <label for="context">What changed, and what stayed consistent?</label>
+          <textarea id="context" maxlength="500" rows="2" placeholder="Build IDs, route, camera, controls or capture settings. Hidden during review."></textarea>
+        </details>
+        <p class="clip-hint">Use the same route and start point for both clips. Hand the screen to a reviewer after setup. Your files are opened locally.</p>
+        <p class="clip-error" id="setup-error" role="alert" hidden></p>
+        <button id="start" class="button primary" type="submit">Start blind review</button>
+      </form>
+    </section>
+    <section id="review" hidden aria-labelledby="review-title">
+      <div class="review-header"><div><p class="eyebrow">BLIND REVIEW</p><h2 id="review-title" tabindex="-1"></h2></div><button id="back" class="button secondary" type="button">Back to setup</button></div>
+      <div class="file-grid video-grid">
+        <article class="clip-panel video-panel"><label for="video-x">Clip X</label><video id="video-x" class="review-video" aria-label="Clip X" controls controlslist="nodownload noremoteplayback nofullscreen" preload="auto" playsinline disablepictureinpicture></video><button class="button secondary marker" data-clip="X" type="button" disabled>Mark X timestamp</button></article>
+        <article class="clip-panel video-panel"><label for="video-y">Clip Y</label><video id="video-y" class="review-video" aria-label="Clip Y" controls controlslist="nodownload noremoteplayback nofullscreen" preload="auto" playsinline disablepictureinpicture></video><button class="button secondary marker" data-clip="Y" type="button" disabled>Mark Y timestamp</button></article>
+      </div>
+      <p id="media-status" class="clip-hint" role="status"></p>
+      <div class="marker-row"><output id="marker" aria-live="polite">No timestamp marked.</output><button id="clear-marker" class="text-button" type="button" hidden>Clear mark</button></div>
+      <form id="review-form" class="clip-panel vote-panel">
+        <fieldset id="vote-fields" disabled>
+          <legend>Your verdict</legend>
+          <p class="clip-hint">Play both clips before voting. Pick the one that better answers the question.</p>
+          <div class="choices">
+            <label><input type="radio" name="choice" value="X" required> Clip X</label>
+            <label><input type="radio" name="choice" value="Y"> Clip Y</label>
+            <label><input type="radio" name="choice" value="tie"> No clear preference</label>
+          </div>
+          <label for="observation">What did you notice? <span class="optional">Optional</span></label>
+          <textarea id="observation" maxlength="1000" rows="3" placeholder="The exit became clear when the marker appeared above the doorway."></textarea>
+          <button class="button primary" type="submit">Lock verdict</button>
+        </fieldset>
+      </form>
+      <section id="result" class="clip-panel result-panel" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Verdict locked</h2>
+        <p id="result-summary"></p>
+        <div class="button-row">
+          <button id="reveal" class="button primary" type="button">Reveal variants</button>
+          <button id="download" class="button primary" type="button" hidden>Download Markdown</button>
+          <button id="copy" class="button secondary" type="button" hidden>Copy Markdown</button>
+          <button id="again" class="button secondary" type="button" hidden>Start another review</button>
+        </div>
+        <p id="export-status" class="clip-hint" role="status"></p>
+      </section>
+    </section>
+    <details class="method"><summary>What does this test measure?</summary><p>This records a single reviewer’s perception of two recordings. Use it for readability, timing cues, camera clarity or visual preference. Use a playable build to test controls and game feel. The facilitator knows the builds, and visible clues in the footage can give them away.</p></details>
+  </main>
+  <footer class="shell site-footer"><a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Build Evidence</a><a href="https://github.com/ManfromEarth4/build-evidence">Source on GitHub</a></footer>
+</body>
+</html>
